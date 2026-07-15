@@ -1,0 +1,136 @@
+/* Custom utility classes, animations, and tweaks on top of Tailwind CDN */
+
+/* Hide scrollbar for cleaner look */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* Base resets & tap styling */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Animations from Tailwind need keyframes if not explicitly defined in config */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Safe area padding for mobile notches */
+.pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Screen transition helpers */
+.screen-section {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.screen-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Flex Center utility since Tailwind CDN sometimes misses it if not configured */
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Elevate on hover for cards */
+.elevate-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elevate-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(20, 184, 166, 0.15);
+}
+
+/* Custom Bottom Nav Active State Styling */
+.bottom-nav-item.active {
+    color: #14B8A6;
+    /* text-teal */
+}
+
+.bottom-nav-item.active i {
+    transform: translateY(-4px);
+}
+
+.bottom-nav-item.active .nav-indicator {
+    opacity: 1;
+}
+
+/* Custom Sidebar Active State Styling */
+.sidebar-item.active {
+    background-color: #E6FFFA;
+    /* bg-teal-light */
+    color: #0D9488;
+    /* text-teal-dark */
+}
+
+.sidebar-item:hover:not(.active) {
+    background-color: #F3F4F6;
+    /* bg-silver */
+}
+
+/* Role Tab (Login screen: Orang Tua / Guru) */
+.role-tab {
+    color: #4B5563;
+    /* text-gray-dark */
+    background-color: transparent;
+}
+
+.role-tab.active {
+    background-color: #FFFFFF;
+    color: #0D9488;
+    /* text-teal-dark */
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.15);
+}
+
+.role-tab:hover:not(.active) {
+    color: #14B8A6;
+    /* text-teal */
+}

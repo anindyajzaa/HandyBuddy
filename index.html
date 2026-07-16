@@ -335,10 +335,21 @@
 
                         <!-- Permainan Paling Sering Dimainkan -->
                         <div class="bg-white p-6 rounded-3xl shadow-card border border-silver">
-                            <h3 class="text-lg font-bold mb-6">Permainan Paling Sering Dimainkan</h3>
+                            <div class="flex items-start justify-between mb-6">
+                                <div>
+                                    <h3 class="text-lg font-bold">Permainan Paling Sering Dimainkan</h3>
+                                    <p class="text-[11px] text-gray font-medium mt-0.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-hand-pointer text-teal"></i>
+                                        Klik untuk melihat rekomendasi karier
+                                    </p>
+                                </div>
+                                <div class="w-8 h-8 rounded-xl bg-teal-light flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-trophy text-teal text-sm"></i>
+                                </div>
+                            </div>
 
                             <!-- Horizontal Bar Chart -->
-                            <div class="space-y-5" id="stats-most-played">
+                            <div class="space-y-3" id="stats-most-played">
                                 <!-- Populated dynamically by app.js -->
                             </div>
                             <p class="text-xs font-medium text-gray mt-6 text-center border-t border-silver pt-4">Data
@@ -497,6 +508,80 @@
                     <p class="text-xs font-bold text-gray uppercase tracking-wider mb-3" id="insight-modal-subtitle"></p>
                     <p class="text-sm font-medium text-gray-dark leading-relaxed" id="insight-modal-text"></p>
                     <div id="insight-modal-badge" class="mt-4 inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Vocational Modal (Rekomendasi Karier per Permainan) -->
+            <div id="vocational-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+                <div class="absolute inset-0 bg-dark/70 backdrop-blur-sm" onclick="closeVocationalModal()"></div>
+                <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full relative z-10 transform scale-95 opacity-0 transition-all duration-300 overflow-hidden max-h-[90vh] flex flex-col" id="vocational-modal-content">
+
+                    <!-- Header Modal (sticky) -->
+                    <div class="p-6 pb-4 border-b border-silver flex-shrink-0">
+                        <button onclick="closeVocationalModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-silver-light flex items-center justify-center text-gray hover:text-dark hover:bg-silver transition-all z-10">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+
+                        <div class="flex items-start gap-4">
+                            <div id="voc-modal-icon-container" class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 flex-shrink-0">
+                                <i id="voc-modal-icon" class="fa-solid fa-gamepad text-2xl"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 pr-8">
+                                <p class="text-[10px] font-black text-teal uppercase tracking-widest mb-0.5" id="voc-modal-category">Kategori</p>
+                                <h3 class="text-lg font-black text-dark leading-tight truncate" id="voc-modal-game-name">Nama Permainan</h3>
+                            </div>
+                        </div>
+
+                        <!-- Headline Banner -->
+                        <div class="bg-teal-light border border-teal/20 rounded-2xl px-4 py-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-route text-teal text-sm flex-shrink-0"></i>
+                            <p class="text-sm font-bold text-teal-dark leading-snug" id="voc-modal-headline">Rekomendasi jalur karier</p>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Body -->
+                    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+                        <!-- Deskripsi -->
+                        <p class="text-sm text-gray-dark font-medium leading-relaxed" id="voc-modal-description"></p>
+
+                        <!-- Keterampilan yang Dikembangkan -->
+                        <div>
+                            <h4 class="text-xs font-black text-gray uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-seedling text-teal"></i>
+                                Keterampilan yang Dikembangkan
+                            </h4>
+                            <div class="flex flex-wrap gap-2" id="voc-modal-skills">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Rekomendasi Pekerjaan/Karier -->
+                        <div>
+                            <h4 class="text-xs font-black text-gray uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-briefcase text-teal"></i>
+                                Rekomendasi Bidang Pekerjaan
+                            </h4>
+                            <div class="space-y-2.5" id="voc-modal-careers">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Footer Note -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start gap-2.5">
+                            <i class="fa-solid fa-lightbulb text-amber-500 text-sm flex-shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-amber-800 font-medium leading-relaxed">
+                                Rekomendasi ini berdasarkan keterampilan yang dikembangkan melalui permainan. Program vokasional disesuaikan dengan kemampuan dan minat anak.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="p-4 border-t border-silver flex-shrink-0">
+                        <button onclick="closeVocationalModal()" class="w-full bg-teal hover:bg-teal-dark text-white font-bold py-3 rounded-xl transition-colors text-sm">
+                            <i class="fa-solid fa-check mr-2"></i>Tutup
+                        </button>
+                    </div>
                 </div>
             </div>
         </main>

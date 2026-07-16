@@ -169,6 +169,108 @@ const allDummyActivities = [
     { icon: 'fa-carrot', color: 'emerald', title: 'Memotong Buah dan Sayur Mainan', cat: 'Motorik Halus' }
 ];
 
+// ---------------------------------------------------------
+// DATA: REKOMENDASI KARIER/VOKASIONAL PER PERMAINAN
+// Memetakan setiap permainan ke jalur karier yang relevan
+// ---------------------------------------------------------
+const vocationalInsights = {
+    'Menyusun Alat Makan': {
+        icon: 'fa-spoon',
+        iconBg: 'bg-rose-50',
+        iconColor: 'text-rose-500',
+        accentColor: '#f43f5e',
+        category: 'Life Skills & Tata Graha',
+        headline: 'Mengarah ke Bidang Tata Graha & Layanan',
+        description: 'Kemampuan menyusun dan mengelola peralatan makan melatih kerapian, kedisiplinan, dan pemahaman prosedur kerja — fondasi kuat untuk bidang tata graha dan layanan.',
+        skills: [
+            { label: 'Koordinasi tangan-mata', icon: 'fa-hand' },
+            { label: 'Ketelitian & urutan kerja', icon: 'fa-list-ol' },
+            { label: 'Kebersihan & kerapian', icon: 'fa-broom' }
+        ],
+        careers: [
+            { name: 'Tatagrahita (Housekeeping)', icon: 'fa-bed', color: 'bg-rose-100 text-rose-700', desc: 'Menata kamar, merapikan tempat tidur, menyusun peralatan' },
+            { name: 'Pramusaji / Pelayan Meja', icon: 'fa-utensils', color: 'bg-orange-100 text-orange-700', desc: 'Menyusun meja makan, melayani tamu di restoran' },
+            { name: 'Asisten Dapur', icon: 'fa-kitchen-set', color: 'bg-amber-100 text-amber-700', desc: 'Menyiapkan dan membereskan peralatan masak' }
+        ]
+    },
+    'Mengenal Warna Primer': {
+        icon: 'fa-palette',
+        iconBg: 'bg-blue-50',
+        iconColor: 'text-blue-500',
+        accentColor: '#3b82f6',
+        category: 'Kognitif Warna & Kreativitas',
+        headline: 'Mengarah ke Bidang Seni, Kerajinan & Produksi',
+        description: 'Kemampuan membedakan dan mengenali warna membuka peluang di bidang yang membutuhkan kepekaan visual — dari kerajinan tangan hingga industri kreatif sederhana.',
+        skills: [
+            { label: 'Diskriminasi visual warna', icon: 'fa-eye' },
+            { label: 'Konsentrasi & fokus', icon: 'fa-brain' },
+            { label: 'Kreativitas & estetika', icon: 'fa-star' }
+        ],
+        careers: [
+            { name: 'Pengrajin / Kerajinan Tangan', icon: 'fa-scissors', color: 'bg-blue-100 text-blue-700', desc: 'Membuat produk kerajinan, memilih bahan berdasar warna' },
+            { name: 'Sortir Produk di Pabrik', icon: 'fa-boxes-stacked', color: 'bg-indigo-100 text-indigo-700', desc: 'Memilah dan mengklasifikasi produk berdasar warna/kode' },
+            { name: 'Asisten Percetakan / Sablon', icon: 'fa-print', color: 'bg-violet-100 text-violet-700', desc: 'Membantu proses pewarnaan dan kontrol kualitas visual' }
+        ]
+    },
+    'Mengancingkan Baju': {
+        icon: 'fa-shirt',
+        iconBg: 'bg-orange-50',
+        iconColor: 'text-orange-500',
+        accentColor: '#f97316',
+        category: 'Motorik Halus & Busana',
+        headline: 'Mengarah ke Bidang Tata Busana & Laundry',
+        description: 'Melatih kemampuan motorik halus jari tangan secara presisi. Keterampilan ini sangat relevan untuk pekerjaan di bidang busana, laundry, dan penanganan tekstil.',
+        skills: [
+            { label: 'Motorik halus jari', icon: 'fa-hand-sparkles' },
+            { label: 'Kesabaran & persistensi', icon: 'fa-hourglass-half' },
+            { label: 'Memahami urutan prosedur', icon: 'fa-arrow-down-1-9' }
+        ],
+        careers: [
+            { name: 'Tata Busana (Menjahit)', icon: 'fa-shirt', color: 'bg-orange-100 text-orange-700', desc: 'Menjahit, memasang kancing, mengelim pakaian' },
+            { name: 'Laundry & Setrika', icon: 'fa-jug-detergent', color: 'bg-yellow-100 text-yellow-700', desc: 'Mencuci, menyetrika, dan melipat pakaian' },
+            { name: 'Asisten Toko Pakaian', icon: 'fa-tags', color: 'bg-amber-100 text-amber-700', desc: 'Melipat, menata, dan merapikan stok pakaian' }
+        ]
+    },
+    'Membuat Makanan dari Playdough': {
+        icon: 'fa-cookie',
+        iconBg: 'bg-amber-50',
+        iconColor: 'text-amber-600',
+        accentColor: '#d97706',
+        category: 'Motorik Halus & Kuliner',
+        headline: 'Mengarah ke Bidang Tata Boga & Produksi Makanan',
+        description: 'Simulasi membentuk dan menyajikan makanan melatih kreativitas, koordinasi tangan, dan pemahaman bentuk — keterampilan inti di bidang tata boga dan produksi makanan.',
+        skills: [
+            { label: 'Koordinasi tangan & kreasi bentuk', icon: 'fa-hands' },
+            { label: 'Higienis & kehati-hatian', icon: 'fa-shield-halved' },
+            { label: 'Imajinasi & kreativitas kuliner', icon: 'fa-lightbulb' }
+        ],
+        careers: [
+            { name: 'Tata Boga (Asisten Koki)', icon: 'fa-chef-hat', color: 'bg-amber-100 text-amber-700', desc: 'Membantu menyiapkan bahan dan menyajikan makanan' },
+            { name: 'Pembuatan Roti & Kue', icon: 'fa-cake-candles', color: 'bg-yellow-100 text-yellow-700', desc: 'Menguleni adonan, membentuk, dan mendekorasi kue' },
+            { name: 'Katering & Penyajian Makanan', icon: 'fa-plate-wheat', color: 'bg-green-100 text-green-700', desc: 'Menyiapkan dan menyajikan hidangan untuk acara' }
+        ]
+    },
+    'Memotong Buah dan Sayur Mainan': {
+        icon: 'fa-carrot',
+        iconBg: 'bg-emerald-50',
+        iconColor: 'text-emerald-600',
+        accentColor: '#059669',
+        category: 'Motorik Halus & Pertanian/Kuliner',
+        headline: 'Mengarah ke Bidang Tata Boga & Pertanian Sederhana',
+        description: 'Melatih kemampuan memotong, memilah, dan memproses bahan makanan. Keterampilan ini relevan untuk pekerjaan di dapur, pasar, atau unit pertanian sederhana.',
+        skills: [
+            { label: 'Keamanan & kehati-hatian alat', icon: 'fa-shield' },
+            { label: 'Klasifikasi & pemilahan bahan', icon: 'fa-layer-group' },
+            { label: 'Koordinasi tangan bilateral', icon: 'fa-hands-holding' }
+        ],
+        careers: [
+            { name: 'Tata Boga (Prep Cook)', icon: 'fa-knife-kitchen', color: 'bg-emerald-100 text-emerald-700', desc: 'Menyiapkan bahan makanan, memotong, dan menata dapur' },
+            { name: 'Asisten Pasar / Toko Buah', icon: 'fa-store', color: 'bg-teal-100 text-teal-700', desc: 'Memilah, menimbang, dan menyajikan buah & sayur' },
+            { name: 'Pertanian / Kebun Sayur', icon: 'fa-seedling', color: 'bg-lime-100 text-lime-700', desc: 'Merawat tanaman, memanen, dan memilah hasil panen' }
+        ]
+    }
+};
+
 studentsData.forEach(s => {
     // Generate extended history
     s.fullHistory = [];
@@ -645,17 +747,35 @@ window.loadMoreHistory = function () {
 function renderStats(student) {
     setText('stats-student-name', firstName(student.name));
 
-    // Render Most Played
+    // Render Most Played (clickable bars with vocational insight)
     const mostPlayedContainer = document.getElementById('stats-most-played');
     if (mostPlayedContainer) {
-        mostPlayedContainer.innerHTML = student.mostPlayed.map(mp => `
-            <div class="relative w-full">
-                <div class="flex justify-between text-sm font-bold text-dark mb-1"><span>${mp.name}</span><span>${mp.count}x</span></div>
-                <div class="w-full bg-silver rounded-full h-4 overflow-hidden">
-                    <div class="bg-${mp.color} h-full rounded-full" style="width: ${Math.min(100, (mp.count / student.mostPlayed[0].count) * 100)}%"></div>
+        mostPlayedContainer.innerHTML = student.mostPlayed.map((mp, idx) => {
+            const widthPct = Math.min(100, (mp.count / student.mostPlayed[0].count) * 100);
+            const voc = vocationalInsights[mp.name];
+            const rank = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+            return `
+            <div class="relative w-full group cursor-pointer rounded-2xl p-3 -mx-3 hover:bg-silver-light transition-all duration-200 hover:shadow-soft"
+                onclick="showVocationalModal('${mp.name.replace(/'/g, "\\'")}')"
+                title="Klik untuk melihat rekomendasi karier">
+                <div class="flex justify-between items-center text-sm font-bold text-dark mb-2">
+                    <span class="flex items-center gap-2">
+                        <span class="text-base leading-none">${rank}</span>
+                        <span class="truncate max-w-[180px]">${mp.name}</span>
+                        ${voc ? `<i class="fa-solid fa-briefcase text-[10px] text-gray opacity-60 group-hover:opacity-100 group-hover:text-teal transition-all"></i>` : ''}
+                    </span>
+                    <span class="flex items-center gap-1.5 flex-shrink-0">
+                        <span>${mp.count}x</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-gray opacity-40 group-hover:opacity-100 group-hover:text-teal group-hover:translate-x-0.5 transition-all"></i>
+                    </span>
                 </div>
+                <div class="w-full bg-silver rounded-full h-3.5 overflow-hidden">
+                    <div class="bg-${mp.color} h-full rounded-full transition-all duration-300 group-hover:brightness-90" style="width: ${widthPct}%"></div>
+                </div>
+                ${voc ? `<p class="text-[10px] text-gray font-medium mt-1.5 group-hover:text-teal-dark transition-colors">${voc.headline}</p>` : ''}
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     // Render Monthly Chart
@@ -953,6 +1073,67 @@ window.showInsightModal = function({ title, subtitle, text, icon, iconBg, iconCo
 window.closeInsightModal = function() {
     const modal = document.getElementById('insight-modal');
     const content = document.getElementById('insight-modal-content');
+
+    content.classList.remove('scale-100', 'opacity-100');
+    content.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+    }, 300);
+};
+
+// ---------------------------------------------------------
+// 12. VOCATIONAL MODAL (Rekomendasi Karier per Permainan)
+// ---------------------------------------------------------
+window.showVocationalModal = function(gameName) {
+    const voc = vocationalInsights[gameName];
+    if (!voc) return;
+
+    const modal = document.getElementById('vocational-modal');
+    const content = document.getElementById('vocational-modal-content');
+
+    // Header
+    document.getElementById('voc-modal-icon').className = 'fa-solid ' + voc.icon + ' text-2xl ' + voc.iconColor;
+    document.getElementById('voc-modal-icon-container').className = 'w-14 h-14 rounded-2xl flex items-center justify-center mb-4 flex-shrink-0 ' + voc.iconBg;
+    document.getElementById('voc-modal-category').textContent = voc.category;
+    document.getElementById('voc-modal-game-name').textContent = gameName;
+    document.getElementById('voc-modal-headline').textContent = voc.headline;
+    document.getElementById('voc-modal-description').textContent = voc.description;
+
+    // Skills
+    const skillsEl = document.getElementById('voc-modal-skills');
+    skillsEl.innerHTML = voc.skills.map(sk => `
+        <div class="flex items-center gap-2 text-xs font-semibold text-gray-dark bg-silver-light px-3 py-1.5 rounded-full border border-silver-dark">
+            <i class="fa-solid ${sk.icon} text-teal text-[11px]"></i>
+            <span>${sk.label}</span>
+        </div>
+    `).join('');
+
+    // Careers
+    const careersEl = document.getElementById('voc-modal-careers');
+    careersEl.innerHTML = voc.careers.map((c, i) => `
+        <div class="flex items-start gap-3 p-3 rounded-2xl border border-silver hover:bg-silver-light transition-colors">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${c.color.split(' ')[0]}">
+                <i class="fa-solid ${c.icon} text-sm ${c.color.split(' ')[1]}"></i>
+            </div>
+            <div class="min-w-0">
+                <p class="font-bold text-dark text-sm leading-tight">${c.name}</p>
+                <p class="text-xs text-gray-dark font-medium mt-0.5 leading-snug">${c.desc}</p>
+            </div>
+        </div>
+    `).join('');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => {
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+    }, 10);
+};
+
+window.closeVocationalModal = function() {
+    const modal = document.getElementById('vocational-modal');
+    const content = document.getElementById('vocational-modal-content');
 
     content.classList.remove('scale-100', 'opacity-100');
     content.classList.add('scale-95', 'opacity-0');
